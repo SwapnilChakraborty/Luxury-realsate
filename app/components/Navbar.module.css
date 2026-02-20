@@ -1,0 +1,211 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(17, 17, 17, 0);
+    backdrop-filter: blur(0px);
+    border-bottom: 1px solid transparent;
+    padding: 1.75rem 0;
+    transition: background 0.5s ease, backdrop-filter 0.5s ease, padding 0.4s ease, border-color 0.5s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(17, 17, 17, 0.94);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.1rem 0;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+.navContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* ---- Logo ---- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+}
+
+.logoMark {
+    width: 38px;
+    height: 38px;
+    background: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.logoMark span {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-background);
+    line-height: 1;
+}
+
+.logoText {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.logoMain {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.logoSub {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* ---- Nav Links ---- */
+.navLinks {
+    display: flex;
+    gap: 2.5rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.navLinks a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: rgba(240, 237, 232, 0.75);
+    position: relative;
+    transition: color 0.3s ease;
+    padding-bottom: 4px;
+}
+
+.navLinks a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-gold);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navLinks a:hover {
+    color: var(--color-text-light);
+}
+
+.navLinks a:hover::after {
+    width: 100%;
+}
+
+/* ---- CTA ---- */
+.navCta {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    border-radius: 0;
+}
+
+/* ---- Hamburger ---- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--color-text-light);
+    transition: transform 0.35s ease, opacity 0.35s ease, width 0.35s ease;
+    transform-origin: left;
+}
+
+.hamburger.hamburgerOpen span:nth-child(1) {
+    transform: rotate(45deg) translate(1px, -1px);
+}
+
+.hamburger.hamburgerOpen span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+
+.hamburger.hamburgerOpen span:nth-child(3) {
+    transform: rotate(-45deg) translate(1px, 1px);
+}
+
+/* ---- Mobile Menu ---- */
+.mobileMenu {
+    background: rgba(17, 17, 17, 0.97);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mobileMenu ul {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobileMenu a {
+    display: block;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--color-text-light);
+    border-bottom: 1px solid var(--color-border-subtle);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.mobileMenu a:hover {
+    color: var(--color-gold);
+    padding-left: 8px;
+}
+
+.mobileCtaLink {
+    color: var(--color-gold) !important;
+    border-bottom: none !important;
+    font-weight: 500;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+    .navLinks {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .navLinks {
+        display: none;
+    }
+
+    .navCta {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}

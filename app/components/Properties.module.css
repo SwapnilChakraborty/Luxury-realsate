@@ -1,0 +1,202 @@
+.propertiesSection {
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.rentSection {
+    background: var(--color-primary-dark);
+}
+
+/* Section Header */
+.sectionHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+    gap: 2rem;
+}
+
+.sectionHeaderLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sectionEyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    font-weight: 500;
+}
+
+.sectionTitle {
+    margin-bottom: 0 !important;
+    text-align: left !important;
+}
+
+.sectionLine {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-border), transparent);
+    margin-bottom: 1rem;
+}
+
+/* Grid */
+.propertiesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Card */
+.propertyCard {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    will-change: transform;
+}
+
+.propertyCard:hover {
+    border-color: rgba(201, 169, 97, 0.4);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(201, 169, 97, 0);
+}
+
+/* Image */
+.propertyImageWrapper {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+}
+
+.propertyImage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-surface));
+}
+
+.propertyImageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            transparent 40%,
+            rgba(0, 0, 0, 0.6) 100%);
+    z-index: 1;
+    transition: background 0.4s ease;
+}
+
+.propertyCard:hover .propertyImageOverlay {
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.1) 0%,
+            rgba(0, 0, 0, 0.7) 100%);
+}
+
+.propertyTag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    background: var(--color-gold);
+    color: var(--color-background);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+}
+
+.cardCta {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.cardCta span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-gold);
+    letter-spacing: 1px;
+}
+
+/* Info */
+.propertyInfo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.propertyMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.propertyLocation {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.propertyDetails {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    opacity: 0.7;
+}
+
+.propertyBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.propertyTitle {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    line-height: 1.3;
+}
+
+.propertyPrice {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-gold);
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .propertiesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sectionLine {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .propertiesGrid {
+        grid-template-columns: 1fr;
+    }
+}

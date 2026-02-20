@@ -1,0 +1,113 @@
+.statsSection {
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.statsSection::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201, 169, 97, 0.04) 0%, transparent 50%, rgba(201, 169, 97, 0.02) 100%);
+    pointer-events: none;
+}
+
+.statsWrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.015);
+    backdrop-filter: blur(20px);
+}
+
+.statItem {
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    border-right: 1px solid var(--color-border);
+    transition: background 0.4s ease;
+}
+
+.statItem:last-child {
+    border-right: none;
+}
+
+.statItem::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(201, 169, 97, 0.06) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.statItem:hover::before {
+    opacity: 1;
+}
+
+.statValueWrapper {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.statValue {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--color-gold);
+    letter-spacing: -1px;
+    line-height: 1;
+    display: block;
+}
+
+.statDivider {
+    width: 32px;
+    height: 1px;
+    background: var(--color-gold);
+    margin: 0.75rem auto;
+    opacity: 0.5;
+}
+
+.statLabel {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+    .statsWrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statItem:nth-child(2) {
+        border-right: none;
+    }
+
+    .statItem:nth-child(3) {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .statItem:nth-child(4) {
+        border-top: 1px solid var(--color-border);
+        border-right: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .statsWrapper {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .statValue {
+        font-size: 2.5rem;
+    }
+
+    .statItem {
+        padding: 2rem 1.25rem;
+    }
+}
